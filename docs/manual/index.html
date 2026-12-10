@@ -1,0 +1,450 @@
+<title>Skyline GCS Manual</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#0B1220; --surface:#111A2B; --surface2:#0F1A2C; --border:#1B2840; --border-soft:#223254;
+  --text:#E2E8F0; --text-muted:#8FA3C0; --heading:#F8FAFC;
+  --accent:#38BDF8; --accent-strong:#0EA5E9; --accent-soft:rgba(56,189,248,.14); --accent-ink:#04202E;
+  --ok:#22C55E; --warn:#F59E0B; --danger:#EF4444;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -20px rgba(0,0,0,.65);
+  --radius:14px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F2F5FA; --surface:#FFFFFF; --surface2:#EAF0F8; --border:#D7E1EF; --border-soft:#E4EBF5;
+    --text:#1B2636; --text-muted:#5B6B86; --heading:#0B1220;
+    --accent:#0B7FC4; --accent-strong:#086AA3; --accent-soft:rgba(11,127,196,.1); --accent-ink:#FFFFFF;
+    --ok:#15803D; --warn:#B45309; --danger:#C0282A;
+    --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 16px 34px -22px rgba(30,41,59,.22);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F2F5FA; --surface:#FFFFFF; --surface2:#EAF0F8; --border:#D7E1EF; --border-soft:#E4EBF5;
+  --text:#1B2636; --text-muted:#5B6B86; --heading:#0B1220;
+  --accent:#0B7FC4; --accent-strong:#086AA3; --accent-soft:rgba(11,127,196,.1); --accent-ink:#FFFFFF;
+  --ok:#15803D; --warn:#B45309; --danger:#C0282A;
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 16px 34px -22px rgba(30,41,59,.22);
+}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#111A2B; --surface2:#0F1A2C; --border:#1B2840; --border-soft:#223254;
+  --text:#E2E8F0; --text-muted:#8FA3C0; --heading:#F8FAFC;
+  --accent:#38BDF8; --accent-strong:#0EA5E9; --accent-soft:rgba(56,189,248,.14); --accent-ink:#04202E;
+  --ok:#22C55E; --warn:#F59E0B; --danger:#EF4444;
+}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:15.5px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',system-ui,sans-serif; color:var(--heading); margin:0; text-wrap:balance; letter-spacing:-.01em}
+code,.mono,.specs td:last-child,.badge,.kbd,.fingerprint{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+a{color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ---------- shell ---------- */
+.shell{display:grid; grid-template-columns:232px minmax(0,1fr); max-width:1240px; margin:0 auto}
+.sidebar{
+  position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+  padding:22px 10px 28px; border-right:1px solid var(--border);
+  display:flex; flex-direction:column; gap:18px;
+  scrollbar-width:thin;
+}
+.brand{display:flex; align-items:center; gap:10px; padding:4px 10px 10px}
+.brand .mark{
+  width:34px; height:34px; border-radius:10px; background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.brand .mark svg{width:19px;height:19px}
+.brand .name{font-family:'Space Grotesk'; font-weight:700; font-size:15.5px; color:var(--heading); line-height:1.15}
+.brand .name small{display:block; font-family:'Inter'; font-weight:500; font-size:10.5px; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; margin-top:2px}
+
+.navgroup{display:flex; flex-direction:column; gap:1px}
+.navgroup .label{font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--text-muted); padding:10px 12px 6px}
+.navlink{
+  display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:9px;
+  color:var(--text-muted); text-decoration:none; font-size:13.5px; font-weight:500;
+  transition:background .12s, color .12s;
+}
+.navlink svg{width:16px; height:16px; flex:none; opacity:.9}
+.navlink:hover{background:var(--surface2); color:var(--text)}
+.navlink.active{background:var(--accent-soft); color:var(--accent)}
+.theme-row{margin-top:auto; padding:10px 12px 2px; display:flex; gap:6px}
+.theme-btn{
+  flex:1; border:1px solid var(--border); background:var(--surface); color:var(--text-muted);
+  border-radius:8px; padding:6px 0; font-size:11px; font-weight:600; cursor:pointer; font-family:'Inter';
+}
+.theme-btn.active{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+.theme-btn:focus-visible, .navlink:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+main{padding:40px clamp(20px,4vw,56px) 100px; min-width:0}
+
+/* ---------- hero ---------- */
+.hero{max-width:720px; margin-bottom:56px}
+.hero .eyebrow{display:flex;align-items:center;gap:8px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px}
+.hero .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(28px,4vw,38px); margin-bottom:14px}
+.hero p.lead{font-size:16.5px; color:var(--text-muted); max-width:62ch; margin-bottom:22px}
+.badges{display:flex; flex-wrap:wrap; gap:8px}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600;
+  padding:6px 10px; border-radius:7px; border:1px solid var(--border); background:var(--surface); color:var(--text-muted);
+}
+.badge b{color:var(--text); font-weight:700}
+.badge .pip{width:6px;height:6px;border-radius:50%}
+
+section{max-width:900px; padding-top:30px}
+section + section{border-top:1px solid var(--border-soft); margin-top:10px}
+.sect-head{margin-bottom:18px}
+.sect-head .kicker{font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; display:block}
+.sect-head h2{font-size:26px}
+.sect-head p.sub{color:var(--text-muted); margin-top:8px; max-width:62ch}
+
+p{max-width:68ch}
+ul.plain{margin:14px 0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px}
+ul.plain li{padding-left:20px; position:relative; max-width:64ch}
+ul.plain li::before{content:""; position:absolute; left:3px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+
+/* ---------- app tour layout ---------- */
+.tour{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:34px; align-items:start; margin-top:4px}
+.tour .copy p{font-size:14.5px}
+.tour .copy ul.plain{font-size:14px}
+.device{
+  border-radius:20px; background:#05070C; padding:10px; box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.device .notch{width:50px;height:4px;border-radius:4px;background:#1b2436;margin:0 auto 7px}
+.device img{display:block; width:100%; border-radius:11px}
+.device figcaption{font-family:'JetBrains Mono'; font-size:10.5px; color:var(--text-muted); text-align:center; padding-top:9px; letter-spacing:.02em}
+
+.callout{
+  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:10px; padding:16px 18px; margin:18px 0; max-width:64ch;
+}
+.callout.warn{border-left-color:var(--warn)}
+.callout.danger{border-left-color:var(--danger)}
+.callout h4{font-size:13px; margin-bottom:6px; color:var(--heading); font-family:'Inter'; font-weight:700}
+.callout p{font-size:13.5px; color:var(--text-muted); margin:0}
+.callout p code{color:var(--text)}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto; margin:18px 0; border:1px solid var(--border); border-radius:12px}
+table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:480px}
+th{text-align:left; font-family:'Inter'; font-weight:600; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); padding:11px 16px; background:var(--surface2); border-bottom:1px solid var(--border)}
+td{padding:11px 16px; border-bottom:1px solid var(--border-soft); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--heading); font-weight:600; white-space:nowrap}
+.specs td:last-child{font-size:12.5px; color:var(--text-muted)}
+
+code.inline{background:var(--surface2); border:1px solid var(--border); padding:1.5px 6px; border-radius:5px; font-size:.86em; color:var(--text)}
+pre{
+  background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:16px 18px;
+  overflow-x:auto; font-family:'JetBrains Mono'; font-size:12.5px; line-height:1.7; max-width:68ch;
+}
+pre .cm{color:var(--text-muted)}
+
+ol.steps{counter-reset:step; list-style:none; margin:20px 0; padding:0; display:flex; flex-direction:column; gap:16px; max-width:66ch}
+ol.steps li{position:relative; padding-left:38px}
+ol.steps li::before{
+  counter-increment:step; content:counter(step); position:absolute; left:0; top:0;
+  width:26px; height:26px; border-radius:7px; background:var(--surface2); border:1px solid var(--border);
+  color:var(--accent); font-family:'JetBrains Mono'; font-weight:700; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.steps strong{color:var(--heading); font-size:14px; display:block; margin-bottom:4px}
+ol.steps p{font-size:13.5px; color:var(--text-muted); margin:4px 0 0}
+
+.pillrow{display:flex; flex-wrap:wrap; gap:7px; margin:14px 0}
+.pill{font-size:11.5px; font-weight:600; padding:5px 10px; border-radius:999px; background:var(--surface2); border:1px solid var(--border); color:var(--text-muted)}
+.pill.ok{color:var(--ok); border-color:color-mix(in srgb, var(--ok) 40%, var(--border))}
+.pill.warn{color:var(--warn); border-color:color-mix(in srgb, var(--warn) 40%, var(--border))}
+
+.fingerprint{font-size:11px; color:var(--text-muted); line-height:1.8; word-break:break-all; background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; max-width:66ch}
+
+footer{max-width:900px; padding-top:40px; margin-top:20px; border-top:1px solid var(--border-soft); color:var(--text-muted); font-size:12.5px}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{
+    position:static; height:auto; border-right:none; border-bottom:1px solid var(--border);
+    flex-direction:row; overflow-x:auto; padding:12px; gap:10px; align-items:center;
+  }
+  .brand{padding:0 6px 0 0}
+  .navgroup{flex-direction:row; gap:4px}
+  .navgroup .label{display:none}
+  .navlink{white-space:nowrap}
+  .theme-row{margin-top:0}
+  main{padding:30px 18px 70px}
+  .tour{grid-template-columns:1fr}
+}
+</style>
+
+<div class="shell">
+  <nav class="sidebar" aria-label="Manual sections">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v7M12 15v7M2 12h7M15 12h7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></span>
+      <span class="name">Skyline GCS<small>Field manual</small></span>
+    </div>
+
+    <div class="navgroup">
+      <span class="label">The app</span>
+      <a class="navlink" href="#connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 15l6-6M8.5 8.5l1-1a3 3 0 0 1 4.2 0l1.8 1.8a3 3 0 0 1 0 4.2l-1 1M15.5 15.5l-1 1a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2l1-1"/></svg> Connect</a>
+      <a class="navlink" href="#fly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l8-2 4-7 2 1-2 6 6 1v2l-6 1 2 6-2 1-4-7-8-2z"/></svg> Fly</a>
+      <a class="navlink" href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg> Plan</a>
+      <a class="navlink" href="#train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8l10-4 10 4-10 4-10-4z"/><path d="M6 10.5V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-5.5"/></svg> Train</a>
+      <a class="navlink" href="#logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg> Logs</a>
+      <a class="navlink" href="#permits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg> Permits</a>
+      <a class="navlink" href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.8"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.4-1.6-2.8-2.3.8a7 7 0 0 0-2.1-1.2L14.4 3H9.6l-.5 2.2a7 7 0 0 0-2.1 1.2l-2.3-.8-1.6 2.8 2 1.4a7 7 0 0 0 0 2.4l-2 1.4 1.6 2.8 2.3-.8a7 7 0 0 0 2.1 1.2l.5 2.2h4.8l.5-2.2a7 7 0 0 0 2.1-1.2l2.3.8 1.6-2.8-2-1.4c.07-.4.1-.8.1-1.2z"/></svg> Settings</a>
+    </div>
+
+    <div class="navgroup">
+      <span class="label">The project</span>
+      <a class="navlink" href="#building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l5 5-5 5M12 16h8"/></svg> Building</a>
+      <a class="navlink" href="#simulator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h3l2-6 4 12 2.5-9 1.5 3h7"/></svg> Simulator</a>
+      <a class="navlink" href="#safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5l8-3z"/><path d="M12 8v5M12 16.2v.1"/></svg> Safety</a>
+      <a class="navlink" href="#regulatory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5 7l14 0M5 7l-3 7a3.5 3.5 0 0 0 7 0L6 7M19 7l-3 7a3.5 3.5 0 0 0 7 0l-3-7M9 21h6"/></svg> Regulatory</a>
+      <a class="navlink" href="#architecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg> Architecture</a>
+      <a class="navlink" href="#release"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="3.3"/><path d="M10.3 12.7L19 4M16 7l2 2M19 4l1.5 1.5"/></svg> Release signing</a>
+      <a class="navlink" href="#status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Status</a>
+    </div>
+
+    <div class="theme-row">
+      <button class="theme-btn" data-theme="light" type="button">Light</button>
+      <button class="theme-btn" data-theme="dark" type="button">Dark</button>
+      <button class="theme-btn active" data-theme="" type="button">Auto</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="eyebrow"><span class="dot"></span>Field manual · v0.1.0</span>
+      <h1>Flying Skyline GCS</h1>
+      <p class="lead">A phone-based ground control station for MAVLink drones — ArduPilot first, built for cheap hardware, patchy links, and midday sun, with a full flight simulator built in so you can learn the stick before the battery's real.</p>
+      <div class="badges">
+        <span class="badge"><span class="pip" style="background:var(--ok)"></span>65/65 Rust tests passing</span>
+        <span class="badge">Kotlin · Jetpack Compose</span>
+        <span class="badge">Rust core · MAVLink 2</span>
+        <span class="badge">Android <b>8+</b> (API 26)</span>
+        <span class="badge">arm64-v8a</span>
+      </div>
+    </div>
+
+    <section id="connect">
+      <div class="sect-head"><span class="kicker">Link</span><h2>Connect</h2><p class="sub">Every link type — USB radio, Wi-Fi, Bluetooth, or the built-in simulator — ends at the same Rust session, so nothing downstream ever has to know which one you picked.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <p>The simulator sits at the top of the list as just another link. Tap <strong>Fly in simulator</strong> and the app reaches for a GPS fix: a cached one if it's less than two minutes old, otherwise a fresh one-shot request (up to 10&nbsp;s) — so the vehicle spawns where you're actually standing, obstacles and all, instead of a fixed training field on the other side of the planet. A toggle turns that off if you'd rather practise on the stock field.</p>
+          <ul class="plain">
+            <li><strong>USB telemetry</strong> — SiK 433/915&nbsp;MHz radios, RFD900, or a flight controller's own USB, baud rate set per device.</li>
+            <li><strong>Wi-Fi</strong> — listens on a UDP port (default 14550) for a direct radio, or dials a TCP host:port for PC-side SITL.</li>
+            <li><strong>Bluetooth SPP</strong> — paired HC-05/HC-06 or ESP32 MAVLink bridges, one tap per saved device.</li>
+          </ul>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/connect.png" alt="Connect screen with the built-in simulator, the Fly-from-my-current-location switch, and USB telemetry radio settings" loading="lazy"><figcaption>Connect — not connected, location switch on</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="fly">
+      <div class="sect-head"><span class="kicker">Fly</span><h2>Fly</h2><p class="sub">One Canvas draws the whole HUD per frame — artificial horizon, compass, speed and altitude tapes, and a status strip — cheap enough for the phones this is built for.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <p>Flight mode chips (<code class="inline">STAB</code> / <code class="inline">ALT</code> / <code class="inline">LOIT</code> / <code class="inline">AUTO</code>) sit top-left; RTL and LAND stay large and one tap away on the right at all times, no confirmation needed — the two commands you want instantly when something's gone wrong. The status strip along the bottom reads straight off the vehicle snapshot: arm state and mode, battery percent and voltage, GPS fix count and HDOP, link quality and RSSI, distance from home, vertical speed.</p>
+          <p>Arming is deliberately not a single tap: it opens the live preflight checklist, and only a full <strong>swipe</strong> plus a passing checklist arms the motors. A proximity radar in the corner shows the simulated 360° sensor; a 3D/2D view toggle switches the simulator's own render between a chase-style scene and a flat top-down map.</p>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/fly.png" alt="Fly screen HUD: artificial horizon, compass tape, speed and altitude tapes, flight mode chips, virtual sticks, RTL and LAND buttons, swipe-to-arm" loading="lazy"><figcaption>Fly — simulator, disarmed, stabilize</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sect-head"><span class="kicker">Plan</span><h2>Plan</h2><p class="sub">Waypoints, survey grids, corridors, orbits and geofences on an offline-capable map — validated before a single byte reaches the drone.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <p>Draw a mission by tapping the map or dragging a polygon for a survey block; altitude, speed and hold time are editable per leg. <strong>Validate</strong> checks it against battery reserve, terrain clearance and no-fly data before <strong>Upload</strong> unlocks — and <strong>Test in simulator</strong> runs the exact same mission file against the built-in vehicle first, so the first real flight isn't also the first test flight.</p>
+          <p>Map areas save offline tile-by-tile for sites with no signal once you arrive; the OurAirports no-fly index and Copernicus GLO-30 terrain data back the validation checks.</p>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/plan.png" alt="Plan screen with a waypoint mission editor, offline map tiles, altitude and hold-time sliders, and Upload / Test in simulator buttons" loading="lazy"><figcaption>Plan — waypoint mission, offline map tiles loaded</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="train">
+      <div class="sect-head"><span class="kicker">Train</span><h2>Train</h2><p class="sub">Five scored lessons and three failure drills, graded against the simulator's own ground truth — not a guess at what you did.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <ul class="plain">
+            <li><strong>Hover</strong> — hold inside a 2&nbsp;m circle at 5&nbsp;m for 30&nbsp;s in a light breeze.</li>
+            <li><strong>Box</strong> — fly a 20&nbsp;m square, stopping at each corner.</li>
+            <li><strong>Figure eight</strong> — two 10&nbsp;m circles at 8&nbsp;m, coordinating yaw and roll.</li>
+            <li><strong>Precision landing</strong> — land on a pad 15&nbsp;m north, under 1&nbsp;m/s, in a gusty crosswind.</li>
+            <li><strong>RTL in strong wind</strong> — fly 80&nbsp;m downwind, then trigger RTL into an 8&nbsp;m/s headwind.</li>
+          </ul>
+          <p>The three failure drills (GPS loss, low battery, link loss) trigger the same param-named failsafes a real ArduPilot vehicle would run, so the muscle memory transfers directly.</p>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/train.png" alt="Training screen listing Hover, Box, Figure eight, Precision landing, and RTL in strong wind lessons with wind presets and Start buttons" loading="lazy"><figcaption>Train — five lessons, failure drills below</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="logs">
+      <div class="sect-head"><span class="kicker">Logs</span><h2>Logs</h2><p class="sub">Every flight — real, training, or simulated — gets a telemetry log; the drone's own dataflash log downloads alongside it.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <p><strong>Telemetry logs (.tlog)</strong> record every MAVLink message for exact HUD replay afterward, at up to 8×. <strong>Onboard dataflash logs</strong> download in the background with resumable chunk re-requests — a dropped 57k radio link picks back up instead of restarting.</p>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/logs.png" alt="Logs screen with Start recording / Stop controls for telemetry logs, and List logs on drone for onboard dataflash logs" loading="lazy"><figcaption>Logs — telemetry and onboard dataflash</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="permits">
+      <div class="sect-head"><span class="kicker">Permits</span><h2>Permits</h2><p class="sub">A permit record and a flight logbook live together, because in Nigeria the first is usually a condition of the second.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <p>NCAA and ONSA permit references, holder, approved area and validity are tracked per drone. Every arm/disarm is logged automatically — duration, drone, area, max altitude — and exports to CSV or PDF for a regulator or a client, kept 30 days locally before being exported and cleared.</p>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/permits.png" alt="Permits screen with NCAA and ONSA permit entry fields and a flight records export panel" loading="lazy"><figcaption>Permits — permit entry, flight record export</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="settings">
+      <div class="sect-head"><span class="kicker">Settings</span><h2>Settings</h2><p class="sub">Six panels, most of them writing straight to the vehicle's own parameters rather than inventing app-side ones.</p></div>
+      <div class="tour">
+        <div class="copy">
+          <ul class="plain">
+            <li><strong>Controller</strong> — stick mode (1 or 2), rate preset, deadzone, haptic detents, tilt-to-steer.</li>
+            <li><strong>Gamepad</strong> — per-axis channel, invert, deadzone and expo for a paired Xbox-style controller.</li>
+            <li><strong>Safety limits</strong> — altitude ceiling, max distance from home, min terrain clearance; <em>Write ceiling to drone</em> sends it straight to <code class="inline">FENCE_ALT_MAX</code>.</li>
+            <li><strong>Avoidance</strong> — proximity sensor and path-planner parameters; the drone avoids, the phone only shows and warns.</li>
+            <li><strong>Link security</strong> — MAVLink&nbsp;2 message signing, one passphrase-derived key per vehicle in the Android Keystore.</li>
+          </ul>
+        </div>
+        <figure class="device"><div class="notch"></div><img src="img/settings.png" alt="Settings screen, General panel, with toggles and a Keep logs for 30 days slider" loading="lazy"><figcaption>Settings — General panel</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="building">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Building it</h2><p class="sub">The Rust core builds and tests on its own; the Android app links it in via UniFFI and raw JNI.</p></div>
+      <ol class="steps">
+        <li><strong>Rust workspace</strong><p><code class="inline">cd rust &amp;&amp; cargo test --workspace</code> — six crates, 65 tests, clippy <code class="inline">-D warnings</code> clean.</p></li>
+        <li><strong>See it fly from the terminal</strong><p><code class="inline">cargo run -p core-sim --example topdown --release -- topdown.svg</code> renders a mission as an SVG; <code class="inline">cargo run -p core-sim --example udp_vehicle --release -- 0.0.0.0:14550</code> exposes the simulator as a real MAVLink vehicle over UDP for QGroundControl or MAVProxy.</p></li>
+        <li><strong>Android SDK setup</strong><p>Create <code class="inline">android/local.properties</code> with <code class="inline">sdk.dir=...</code>, and a Gradle wrapper matching <code class="inline">gradle/wrapper/gradle-wrapper.properties</code> if one isn't checked in yet.</p></li>
+        <li><strong>Debug build</strong><p><code class="inline">./gradlew assembleStandardDebug -PrustProfile=debug</code> — runs <code class="inline">cargo ndk</code> for <code class="inline">arm64-v8a</code>, generates the Kotlin UniFFI bindings, then compiles the app.</p></li>
+        <li><strong>Release build</strong><p><code class="inline">./gradlew assembleStandardRelease</code> — R8-minified, resources shrunk, Rust core built with <code class="inline">--release</code>. Needs a release keystore to be a real artifact; see <a href="#release">Release signing</a>.</p></li>
+      </ol>
+      <div class="callout"><h4>DJI flavor</h4><p>A second build flavor (<code class="inline">dji</code>) wires in DJI's MSDK&nbsp;V5 for that hardware line, kept out of the default <code class="inline">standard</code> flavor entirely: <code class="inline">./gradlew assembleDjiRelease -PDJI_APP_KEY=your_key</code> after registering an app key at developer.dji.com.</p></div>
+    </section>
+
+    <section id="simulator">
+      <div class="sect-head"><span class="kicker">The project</span><h2>The built-in simulator</h2><p class="sub">Not a toy — a 400&nbsp;Hz physics model feeding the same MAVLink pipeline a real vehicle would, which is why nothing in the UI branches on whether a drone is actually attached.</p></div>
+      <div class="tblwrap specs"><table>
+        <tr><th>Model</th><th>Detail</th></tr>
+        <tr><td>Physics</td><td>Fixed-step 400&nbsp;Hz, 6-DOF rigid body, quad-X frame, ~40&nbsp;ms motor lag, Cheeseman–Bennett ground effect.</td></tr>
+        <tr><td>Crash detection</td><td>Contact at &gt;3&nbsp;m/s vertical speed or &gt;60° tilt counts as a crash.</td></tr>
+        <tr><td>Wind</td><td>Dryden-style turbulence at MIL-F-8785C intensities, deterministic from a seeded RNG — repeatable training runs.</td></tr>
+        <tr><td>Battery</td><td>4S 5000&nbsp;mAh LiPo model, ~180&nbsp;W hover draw → roughly 15–18 minutes usable.</td></tr>
+        <tr><td>Estimator</td><td>Deliberately imperfect — 5&nbsp;Hz noisy/drifting GPS, noisy baro — a stand-in for EKF3, not a replica of it.</td></tr>
+        <tr><td>Flight modes</td><td>Stabilize, Alt Hold, Loiter, Guided, Auto, RTL, Land — the same failsafe parameter names as real ArduPilot.</td></tr>
+        <tr><td>Rendering</td><td>3D chase view (Filament/SceneView) or 2D top-down, 60&nbsp;fps (30&nbsp;fps when thermally throttled).</td></tr>
+      </table></div>
+      <div class="callout warn"><h4>Known limit</h4><p>The estimator is honest about its own noise, not a tuned EKF3 clone — treat it as a training and mission-rehearsal tool. Tuning an actual autopilot still belongs to real ArduPilot SITL.</p></div>
+    </section>
+
+    <section id="safety">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Safety</h2><p class="sub">The one rule everything else follows from: failsafes live on the flight controller, never the phone.</p></div>
+      <div class="callout"><h4>Enforced on the drone</h4><p>Lost-link, geofence and battery failsafes are <code class="inline">FS_*</code>, <code class="inline">FENCE_*</code> and <code class="inline">BATT_FS_*</code> parameters on the vehicle itself. The app verifies them before arming and never overrides a manufacturer safety system — DJI GEO zones and FlySafe limits included.</p></div>
+      <p>The preflight checklist blocks arming until all of the following pass:</p>
+      <ul class="plain">
+        <li>Telemetry link loss under 20%; GPS 3D fix with 8+ satellites and HDOP ≤ 1.4; EKF/compass healthy.</li>
+        <li>Battery at 80%+ and 3.7&nbsp;V+ per cell; home position set; geofence uploaded; full parameter set downloaded.</li>
+        <li><code class="inline">FS_THR_ENABLE</code> and <code class="inline">FS_GCS_ENABLE</code> on; <code class="inline">BATT_FS_LOW_ACT</code> / <code class="inline">BATT_FS_CRT_ACT</code> set; <code class="inline">FENCE_ENABLE</code>/<code class="inline">FENCE_ACTION</code> set with <code class="inline">FENCE_ALT_MAX</code> ≤ 122&nbsp;m; <code class="inline">RTL_ALT</code> ≥ 10&nbsp;m.</li>
+        <li>A valid NCAA/ONSA permit — required to arm on a real link, <em>warning-only</em> in the simulator.</li>
+      </ul>
+      <p>Arming itself needs a full swipe gesture plus a passing checklist; takeoff needs a 1.2&nbsp;s hold. Disarming needs an 0.8&nbsp;s hold on the ground, or a 2.5&nbsp;s hold <em>and</em> a confirmation dialog in the air (ArduPilot's force-disarm, magic number 21196). RTL and LAND stay one tap, no confirmation — the two things you want instantly. Arming from a gamepad button is deliberately impossible; obstacle avoidance runs entirely on the flight controller's own <code class="inline">AVOID_*</code>/<code class="inline">OA_*</code> parameters, with the phone only displaying and warning.</p>
+    </section>
+
+    <section id="regulatory">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Regulatory notes — Nigeria</h2><p class="sub">A planning aid built into the app, not a substitute for legal advice.</p></div>
+      <p>Most operations need an NCAA (Nigeria Civil Aviation Authority) authorization and, for many sites, an ONSA (Office of the National Security Adviser) security clearance — both tracked on the <a href="#permits">Permits</a> screen, with a flight logged automatically on every arm/disarm.</p>
+      <ul class="plain">
+        <li>Default altitude ceiling 122&nbsp;m / 400&nbsp;ft, matching the app's own write path to <code class="inline">FENCE_ALT_MAX</code>.</li>
+        <li>Airport buffers — <strong>app defaults, not official NCAA figures</strong> — of 9&nbsp;km (large), 5&nbsp;km (medium), 3&nbsp;km (small) and 1&nbsp;km (heliports), built from OurAirports' listing of 67 Nigerian aerodromes.</li>
+        <li>Flight records export to CSV or PDF, kept 30 days on-device before being exported and cleared.</li>
+      </ul>
+      <div class="callout danger"><h4>Not legal advice</h4><p>Permit requirements, buffers and ceilings change by jurisdiction and over time. Confirm current rules with NCAA/ONSA directly before a real flight; this app assists planning, it doesn't adjudicate compliance.</p></div>
+    </section>
+
+    <section id="architecture">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Architecture</h2><p class="sub">A thin Compose UI over one Rust core, shared between the real flight path and the simulator.</p></div>
+      <p>The UI reads a <code class="inline">StateFlow&lt;VehicleSnapshot&gt;</code> pushed from Rust at up to 30&nbsp;Hz and sends commands back through UniFFI; virtual-stick values and raw link bytes cross a separate, allocation-free JNI path built for every-frame calls. <code class="inline">libskyline_core.so</code> is the only native library the app ships.</p>
+      <div class="callout"><h4>One link type, not two code paths</h4><p>The simulator connects through the exact same internal MAVLink link as a radio or USB cable — there is no <code class="inline">if (simulator)</code> branch anywhere in the UI or mission logic. The only place the two differ is the preflight permit check: <em>Required</em> on a real link, <em>WarnOnly</em> in the simulator.</p></div>
+      <div class="tblwrap specs"><table>
+        <tr><th>Crate</th><th>Responsibility</th></tr>
+        <tr><td>core-proto</td><td>Vehicle model, MAVLink 2 codec and signing, missions/fences/rally points, preflight checks, .tlog read/write.</td></tr>
+        <tr><td>core-link</td><td>UDP/TCP/USB+Bluetooth transports, internal and replay links, session handling, link-quality tracking.</td></tr>
+        <tr><td>core-mission</td><td>Survey grids and flight patterns, energy estimates, no-fly index, mission validation.</td></tr>
+        <tr><td>core-terrain</td><td>Copernicus GLO-30 ingest, LZ4-compressed tiles, elevation sampling and profiles, terrain-follow, <code class="inline">TERRAIN_DATA</code>.</td></tr>
+        <tr><td>core-sim</td><td>The 400&nbsp;Hz physics engine, flight controller emulation, training scoring, example binaries.</td></tr>
+        <tr><td>core-android</td><td>The UniFFI surface Kotlin calls, the raw JNI hot paths, and the DJI MSDK shim.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="release">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Release signing</h2><p class="sub">One keystore, kept out of the repository, is what lets a device accept the next version as an update instead of a different app.</p></div>
+      <p>A dedicated release keystore now backs <code class="inline">assembleStandardRelease</code> — <code class="inline">android/keystore.properties</code> and <code class="inline">android/keystore/</code> are both gitignored, and the build falls back to debug signing automatically when they're absent, so a fresh checkout still builds.</p>
+      <p class="mono fingerprint">SHA-256&nbsp; 8E:F6:09:E5:7D:01:F6:03:C9:B4:CE:83:96:87:5E:2B:D9:58:DB:27:38:95:75:EF:36:CC:04:4D:D1:C2:56:CE</p>
+      <div class="callout warn"><h4>Back this up</h4><p>Every future update to an installed or published app must be signed with this <em>same</em> key. There's no recovery from losing it — only a new application ID with no upgrade path from the old installs. Keep the <code class="inline">.jks</code> file and its passwords somewhere durable, off this machine.</p></div>
+    </section>
+
+    <section id="status">
+      <div class="sect-head"><span class="kicker">The project</span><h2>Current status</h2><p class="sub">As verified this session — not the build-time status notes elsewhere in the repo, some of which predate the app ever being compiled.</p></div>
+      <div class="pillrow">
+        <span class="pill ok">Rust workspace — 65/65 tests</span>
+        <span class="pill ok">Android — builds &amp; runs</span>
+        <span class="pill ok">Release APK — signed &amp; verified</span>
+        <span class="pill warn">ArduPilot SITL CI — not yet run</span>
+        <span class="pill warn">DJI flavor — not exercised</span>
+      </div>
+      <p>All seven screens above were walked on a Pixel-class emulator with no crashes; the HUD, mission editor, training lessons, log replay, permit tracking and settings panels all render against live or simulated telemetry. The release build carries R8 minification and resource shrinking and keeps Lint Vital clean.</p>
+    </section>
+
+    <footer>Skyline GCS — Kotlin/Compose over a Rust core, MAVLink 2 throughout. This manual reflects the project as built and run, not aspirational status notes.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('skyline-manual-theme'); } catch(e){}
+  if (saved) root.setAttribute('data-theme', saved);
+  var btns = document.querySelectorAll('.theme-btn');
+  function sync(){
+    var cur = root.getAttribute('data-theme') || '';
+    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.theme === cur); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.dataset.theme) root.setAttribute('data-theme', b.dataset.theme);
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('skyline-manual-theme', b.dataset.theme); } catch(e){}
+      sync();
+    });
+  });
+  sync();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navlink'));
+  var map = {};
+  links.forEach(function(l){ map[l.getAttribute('href').slice(1)] = l; });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var l = map[e.target.id];
+        if (l) l.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+})();
+</script>

@@ -20,3 +20,6 @@ topdown.svg
 .manual-assets/
 # Claude Code local state
 .claude/
+
+# Design canvas export (not part of the buildable project)
+/Skyline GCS app design-project/

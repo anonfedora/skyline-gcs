@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Skyline GCS</string>
+    <string name="notif_channel_flight">Flight connection</string>
+    <string name="notif_connected">Connected to drone — telemetry active</string>
+    <string name="rtl">RTL</string>
+    <string name="land">LAND</string>
+    <string name="swipe_to_arm">Swipe to arm</string>
+    <string name="hold_to_takeoff">Hold to take off</string>
+</resources>

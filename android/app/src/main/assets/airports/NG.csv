@@ -1,0 +1,68 @@
+id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,continent,iso_country,iso_region,municipality
+595426,DMDM,small_airport,Muhammadu Buhari International Cargo Airport,11.94411,11.80845,1250,AF,NG,NG-YO,Kanguwol
+4965,DN50,small_airport,Shiroro Airport,9.884650230407715,6.818630218505859,1305,AF,NG,NG-NI,
+4966,DN51,small_airport,Ajaokuta Airport,7.457871,6.460837,620,AF,NG,NG-KO,Ajaokuta
+4967,DN53,small_airport,Kaduna Old Airport,10.598899841308594,7.448709964752197,2126,AF,NG,NG-KD,
+4968,DN54,small_airport,Bajoga Northeast Airport,10.919899940490723,11.501199722290039,1000,AF,NG,NG-GO,Bajoga
+4969,DN55,small_airport,Eket Airport,4.642841,7.949139,47,AF,NG,NG-AK,Eket
+4970,DN56,small_airport,Escravos Airport,5.61673,5.188485,10,AF,NG,NG-DE,Escravos
+4971,DN57,medium_airport,Umaru Musa Yar'adua Airport,13.0078,7.66045,1660,AF,NG,NG-KT,Katsina
+2104,DNAA,large_airport,Nnamdi Azikiwe International Airport,9.00679,7.26317,1123,AF,NG,NG-FC,Abuja
+309668,DNAI,medium_airport,Akwa Ibom International Airport,4.8725,8.093,170,AF,NG,NG-AK,Uyo
+2105,DNAK,medium_airport,Akure Airport,7.246739864349365,5.3010101318359375,1100,AF,NG,NG-ON,Akure
+525037,DNAN,small_airport,Chinua Achebe International Airport,6.267167,6.871333,210,AF,NG,NG-AN,Umuleri
+300781,DNAS,large_airport,Asaba International Airport,6.204167,6.665278,305,AF,NG,NG-DE,Asaba
+323015,DNBB,small_airport,Bebi Airport,6.6215,9.319001,919,AF,NG,NG-CR,Bayaluga
+323056,DNBC,large_airport,Sir Abubakar Tafawa Balewa Bauchi State International Airport,10.482833,9.744,1965,AF,NG,NG-BA,Bauchi
+2106,DNBE,medium_airport,Benin Airport,6.316979885101318,5.5995001792907715,258,AF,NG,NG-ED,Benin
+30927,DNBI,small_airport,Bida Airport,9.102856,6.01475,450,AF,NG,NG-NI,Bida
+340295,DNBY,medium_airport,Bayelsa International Airport,4.95759,6.203327,67,AF,NG,NG-BY,Yenagoa
+2107,DNCA,medium_airport,Margaret Ekpo International Airport,4.976019859313965,8.347200393676758,210,AF,NG,NG-CR,Calabar
+323025,DNDS,small_airport,Dutse International Airport,11.795131,9.301164,1365,AF,NG,NG-JI,Dutse
+2108,DNEN,large_airport,Akanu Ibiam International Airport,6.473718,7.560463,466,AF,NG,NG-EN,Enegu
+323029,DNFB,small_airport,Finima Bonny Airport,4.40481,7.180867,,AF,NG,NG-RI,Finima
+323031,DNFD,small_airport,Forçados Terminal Airport,5.355,5.349002,11,AF,NG,NG-DE,Forçados
+44578,DNGO,medium_airport,Gombe Lawanti International Airport,10.298889,10.9,1590,AF,NG,NG-GO,Gombe
+2109,DNGU,medium_airport,Gusau Airport,12.17286,6.696136,1520,AF,NG,NG-ZA,Gusau
+2110,DNIB,medium_airport,Ibadan Airport,7.362460136413574,3.97832989692688,725,AF,NG,NG-OY,Ibadan
+2111,DNIL,large_airport,General Tunde Idiagbon International Airport,8.44021,4.49392,1126,AF,NG,NG-KW,Ilorin/Ogbomosho
+2112,DNIM,medium_airport,Sam Mbakwe International Cargo Airport,5.42706,7.20603,373,AF,NG,NG-IM,Owerri
+319224,DNJA,small_airport,Jalingo Airport,8.901997,11.283454,685,AF,NG,NG-TA,Jalingo
+2113,DNJO,medium_airport,Yakubu Gowon Airport,9.639829635620117,8.869050025939941,4232,AF,NG,NG-PL,Jos
+2114,DNKA,large_airport,Kaduna International Airport,10.696,7.32011,2073,AF,NG,NG-KD,Kaduna
+2115,DNKN,large_airport,Mallam Aminu Kano International Airport,12.045613,8.523566,1562,AF,NG,NG-KN,Kano
+2116,DNMA,large_airport,Maiduguri International Airport,11.854163,13.080702,1099,AF,NG,NG-BO,Maiduguri
+2117,DNMK,medium_airport,Makurdi Airport,7.70388,8.61394,371,AF,NG,NG-BE,Makurdi
+2118,DNMM,large_airport,Murtala Muhammed International Airport,6.57737,3.32116,135,AF,NG,NG-LA,Lagos
+2119,DNMN,medium_airport,Minna Airport,9.652170181274414,6.462259769439697,834,AF,NG,NG-NI,Minna
+30930,DNOS,small_airport,Oshogbo Airport,7.7829999923706055,4.482999801635742,997,AF,NG,NG-OS,Oshogbo
+2120,DNPO,large_airport,Port Harcourt International Airport,5.01549,6.94959,87,AF,NG,NG-RI,Port Harcourt
+2121,DNSO,large_airport,Sadiq Abubakar III International Airport,12.915729,5.207547,1010,AF,NG,NG-SO,Sokoto
+32192,DNSU,medium_airport,Warri Airport,5.59821,5.8187,242,AF,NG,NG-DE,Okpe
+2122,DNYO,medium_airport,Yola Airport,9.257550239562988,12.430399894714355,599,AF,NG,NG-AD,Yola
+2123,DNZA,medium_airport,Zaria Airport,11.1302,7.68581,2170,AF,NG,NG-KD,Zaria
+42464,NG-0002,small_airport,Kainji Air Base,9.895279,4.484224,689,AF,NG,NG-NI,New Bussa
+300565,NG-0004,medium_airport,Port Harcourt City Airport / Port Harcourt Air Force Base,4.846111,7.021389,57,AF,NG,NG-RI,Port Harcourt
+313797,NG-0005,large_airport,Sir Ahmadu Bello International Airport,12.479048,4.369132,775,AF,NG,NG-KE,Birinin Kebbi
+430357,NG-0006,small_airport,Okpoma Airport,4.29802,6.27635,47,AF,NG,NG-BY,Okpoma
+330056,NG-0007,small_airport,Lokoja Airstrip,7.801829,6.582793,320,AF,NG,NG-KO,Lokoja
+341525,NG-0009,heliport,Nigeria LNG Helipad,4.38406,7.18491,,AF,NG,NG-RI,Bonny
+341526,NG-0010,heliport,Mazi Alex Otti Heliport,5.38936,7.90098,,AF,NG,NG-AB,Arochukwu
+341527,NG-0011,heliport,Shell Industrial Area Heliport,4.82821,7.03292,,AF,NG,NG-RI,Port Harcourt
+341528,NG-0012,heliport,Agip Heliport,4.7992,6.97343,,AF,NG,NG-RI,Port Harcourt
+341529,NG-0013,heliport,Exxon Mobil Aba Road Estate Heliport,4.86782,7.08422,,AF,NG,NG-RI,Port Harcourt
+341639,NG-0014,heliport,Daura Heliport,13.05149,8.30958,,AF,NG,NG-KT,Daura
+341640,NG-0015,heliport,Olusegun Obasanjo Presidential Library Abeokuta Helipad,7.12457,3.36565,,AF,NG,NG-OG,Abeokuta
+341641,NG-0016,heliport,June 12 Cultural Centre Abeokuta Helipad,7.1356,3.35426,,AF,NG,NG-OG,Abeokuta
+542238,NG-0017,small_airport,Jaji Airport,10.833636,7.538232,2244,AF,NG,NG-KD,Jaji
+341643,NG-0018,heliport,Otuoke Heliport,4.78744,6.29216,,AF,NG,NG-BY,Otuoke
+341644,NG-0019,heliport,Yenagoa Heliport,4.95212,6.2714,,AF,NG,NG-BY,Yenagoa
+341690,NG-0020,heliport,Aso Rock Heliport,9.060744,7.515767,,AF,NG,NG-FC,Abuja
+341691,NG-0021,heliport,Maryland Heliport,6.572639,3.366441,95,AF,NG,NG-LA,Ikeja
+341692,NG-0022,heliport,Moshood Abiola National Stadium Helipad,9.037663,7.450715,,AF,NG,NG-FC,Abuja
+341747,NG-0023,heliport,AMSH Helipad,7.601521,5.307133,,AF,NG,NG-EK,Ado Ekiti
+344673,NG-0024,small_airport,Bacita Airstrip,9.0421,4.9188,489,AF,NG,NG-KW,Bacita
+352638,NG-0025,heliport,Forçados Terminal Heliport,5.35986,5.35239,11,AF,NG,NG-DE,Forçados
+601201,NG-0027,heliport,Banana Island Helipad,6.455749,3.460081,10,AF,NG,NG-LA,Lagos
+601202,NG-0028,heliport,Pan African Towers Helipad,6.428839,3.413901,85,AF,NG,NG-LA,"Victoria Island, Lagos"
+30689,NG-BCU,small_airport,Bauchi Airport,10.294402,9.816672,1998,AF,NG,NG-BA,Bauchi

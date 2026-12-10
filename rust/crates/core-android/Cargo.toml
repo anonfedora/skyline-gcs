@@ -1,0 +1,39 @@
+[package]
+name = "core-android"
+description = "Kotlin bindings: UniFFI control plane + raw JNI hot paths (sticks, serial bytes, sim render state)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# cdylib -> libskyline_core.so for Android; lib for host tests.
+name = "skyline_core"
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+core-proto.workspace = true
+core-link.workspace = true
+core-mission.workspace = true
+core-terrain.workspace = true
+core-sim.workspace = true
+uniffi.workspace = true
+jni.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+num-traits = "0.2"
+log.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+
+[lints]
+workspace = true

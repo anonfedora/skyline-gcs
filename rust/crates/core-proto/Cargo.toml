@@ -1,0 +1,19 @@
+[package]
+name = "core-proto"
+description = "Vehicle model, MAVLink 2 codec + signing, mission/fence/rally protocol state machines, units, tlog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mavlink.workspace = true
+sha2.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+{
+  "name": "gps_loss_land",
+  "description": "GPS lost in LOITER -> EKF failsafe LAND (FS_EKF_ACTION=1), touchdown without crash.",
+  "steps": [
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "takeoff", "alt": 12},
+    {"wait": "alt_above", "value": 11.0, "timeout": 30},
+    {"do": "mode", "mode": "LOITER"},
+    {"do": "sticks", "x": 0, "y": 0, "z": 500, "r": 0},
+    {"wait": "seconds", "value": 3},
+    {"do": "fault", "gps": true},
+    {"wait": "mode", "value": "LAND", "timeout": 20},
+    {"wait": "disarmed", "timeout": 90},
+    {"assert": "not_crashed"}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "waypoint_mission_rtl",
+  "description": "Upload a 3-waypoint mission, fly it in AUTO, RTL and auto-disarm at home.",
+  "mission": [
+    {"cmd": "takeoff", "alt": 15},
+    {"cmd": "speed", "ms": 6},
+    {"cmd": "waypoint", "north": 60, "east": 0, "alt": 20, "hold": 1},
+    {"cmd": "waypoint", "north": 60, "east": 60, "alt": 20},
+    {"cmd": "waypoint", "north": 0, "east": 60, "alt": 25},
+    {"cmd": "rtl"}
+  ],
+  "steps": [
+    {"do": "upload"},
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "mode", "mode": "AUTO"},
+    {"do": "mission_start"},
+    {"wait": "reached", "seq": 5, "timeout": 120},
+    {"wait": "mode", "value": "RTL", "timeout": 30},
+    {"wait": "disarmed", "timeout": 180},
+    {"assert": "dist_home_below", "value": 4},
+    {"assert": "not_crashed"}
+  ]
+}

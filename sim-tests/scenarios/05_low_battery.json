@@ -1,0 +1,16 @@
+{
+  "name": "low_battery",
+  "description": "Battery drops below BATT_LOW_VOLT in flight -> RTL (BATT_FS_LOW_ACT=2) or LAND if critical.",
+  "steps": [
+    {"do": "set_param", "name": "BATT_LOW_VOLT", "value": 14.0},
+    {"do": "set_param", "name": "BATT_FS_LOW_ACT", "value": 2},
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "takeoff", "alt": 10},
+    {"wait": "alt_above", "value": 9.0, "timeout": 30},
+    {"do": "fault", "battery_soc": 0.06},
+    {"wait": "mode_in", "values": ["RTL", "LAND"], "timeout": 30},
+    {"wait": "disarmed", "timeout": 120},
+    {"assert": "not_crashed"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "takeoff_hover",
+  "description": "GUIDED take-off to 20 m and hold position for 15 s.",
+  "steps": [
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "takeoff", "alt": 20},
+    {"wait": "alt_above", "value": 19.0, "timeout": 40},
+    {"wait": "seconds", "value": 15},
+    {"assert": "alt_near", "value": 20, "tol": 1.5},
+    {"assert": "dist_home_below", "value": 3},
+    {"do": "mode", "mode": "LAND"},
+    {"wait": "disarmed", "timeout": 90},
+    {"assert": "not_crashed"}
+  ]
+}

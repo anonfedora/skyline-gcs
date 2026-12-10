@@ -1,0 +1,19 @@
+{
+  "name": "fence_breach_rtl",
+  "description": "40 m inclusion-circle fence; flying to 100 m must trigger the drone's fence action (RTL).",
+  "fence": {"inclusion_circle_m": 40},
+  "steps": [
+    {"do": "upload_fence"},
+    {"do": "set_param", "name": "FENCE_ENABLE", "value": 1},
+    {"do": "set_param", "name": "FENCE_ACTION", "value": 1},
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "takeoff", "alt": 10},
+    {"wait": "alt_above", "value": 9.0, "timeout": 30},
+    {"do": "fly_to", "north": 100, "east": 0, "alt": 10},
+    {"wait": "mode", "value": "RTL", "timeout": 40},
+    {"assert": "dist_home_below", "value": 60},
+    {"wait": "disarmed", "timeout": 150},
+    {"assert": "not_crashed"}
+  ]
+}

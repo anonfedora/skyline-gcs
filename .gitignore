@@ -1,0 +1,22 @@
+# Rust
+rust/target/
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/keystore/
+android/.idea/
+*.iml
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+# Local outputs
+*.tlog
+topdown.svg
+!docs/img/topdown.svg
+.manual-assets/
+# Claude Code local state
+.claude/

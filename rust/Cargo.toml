@@ -1,0 +1,67 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core-proto",
+    "crates/core-link",
+    "crates/core-mission",
+    "crates/core-terrain",
+    "crates/core-sim",
+    "crates/core-android",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+# MAVLink 2: ardupilotmega (includes common), extension fields (mission_type etc.) and message signing.
+mavlink = { version = "0.21", default-features = false, features = [
+    "std",
+    "serde",
+    "dialect-ardupilotmega",
+    "dialect-common",
+    "mav2-message-signing",
+    "mav2-message-extensions",
+    "format-generated-code",
+] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util"] }
+glam = { version = "0.34", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+lz4_flex = { version = "0.11", default-features = false, features = ["std", "safe-decode", "safe-encode"] }
+tiff = "0.9.1"
+uniffi = { version = "0.33" }
+jni = { version = "0.21", default-features = false }
+log = "0.4"
+
+core-proto = { path = "crates/core-proto" }
+core-link = { path = "crates/core-link" }
+core-mission = { path = "crates/core-mission" }
+core-terrain = { path = "crates/core-terrain" }
+core-sim = { path = "crates/core-sim" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Size + speed for phones: LTO, single codegen unit, abort on panic, stripped symbols.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 3
+
+# Physics/maths tests are slow in debug; optimise deps even in test builds.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+opt-level = 1

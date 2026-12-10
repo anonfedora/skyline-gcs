@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- DJI MSDK V5: app key from developer.dji.com, injected via -PDJI_APP_KEY=... -->
+    <uses-feature android:name="android.hardware.usb.accessory" android:required="false" />
+    <application>
+        <meta-data android:name="com.dji.sdk.API_KEY" android:value="${djiAppKey}" />
+    </application>
+</manifest>

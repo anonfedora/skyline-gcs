@@ -1,0 +1,64 @@
+name: sitl
+
+# The same scenario files that pass against the built-in simulator (cargo test) must pass
+# against real ArduPilot Copter firmware running headless in SITL.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ARDUPILOT_REF: Copter-4.6
+  SPEEDUP: "5"
+
+jobs:
+  scenarios:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache ArduPilot build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/ardupilot
+          key: ardupilot-${{ env.ARDUPILOT_REF }}-sitl-copter-v1
+
+      - name: Build ArduPilot SITL (Copter)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$ARDUPILOT_REF" --recurse-submodules --shallow-submodules https://github.com/ArduPilot/ardupilot.git ~/ardupilot
+          cd ~/ardupilot
+          sudo apt-get update && sudo apt-get install -y g++ python3-pip python3-dev libxml2-dev libxslt1-dev
+          pip3 install --user empy==3.3.4 pexpect future pymavlink
+          ./waf configure --board sitl
+          ./waf copter -j"$(nproc)"
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pymavlink
+
+      - name: Run scenarios against ArduPilot SITL
+        env:
+          ARDUPILOT: /home/runner/ardupilot
+          PIDFILE: /tmp/sitl.pid
+        run: |
+          python3 sim-tests/sitl/run_scenarios.py \
+            --connect tcp:127.0.0.1:5760 --speedup "$SPEEDUP" \
+            --reboot-cmd "$GITHUB_WORKSPACE/sim-tests/sitl/start_sitl.sh"
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: sitl-log, path: /tmp/sitl.log }
+
+  runner-selfcheck:
+    # Fast check of the runner itself against the built-in simulator over UDP.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: rust }
+      - run: pip install pymavlink
+      - run: SPEED=8 ./sim-tests/sitl/local_check.sh

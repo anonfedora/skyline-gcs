@@ -1,0 +1,19 @@
+{
+  "name": "link_loss_failsafe",
+  "description": "Stop GCS heartbeats mid-flight; with FS_GCS_ENABLE=1 the drone must RTL and land at home.",
+  "steps": [
+    {"do": "set_param", "name": "FS_GCS_ENABLE", "value": 1},
+    {"do": "set_param", "name": "FS_GCS_TIMEOUT", "value": 5},
+    {"do": "mode", "mode": "GUIDED"},
+    {"do": "arm"},
+    {"do": "takeoff", "alt": 10},
+    {"wait": "alt_above", "value": 9.0, "timeout": 30},
+    {"do": "fly_to", "north": 50, "east": 0, "alt": 10},
+    {"wait": "seconds", "value": 15},
+    {"do": "gcs_heartbeat", "on": false},
+    {"wait": "mode", "value": "RTL", "timeout": 15},
+    {"wait": "disarmed", "timeout": 150},
+    {"assert": "dist_home_below", "value": 4},
+    {"assert": "not_crashed"}
+  ]
+}

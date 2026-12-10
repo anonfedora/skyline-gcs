@@ -192,6 +192,7 @@ footer{max-width:900px; padding-top:40px; margin-top:20px; border-top:1px solid 
 
     <div class="navgroup">
       <span class="label">The app</span>
+      <a class="navlink" href="#quickstart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg> Quick start</a>
       <a class="navlink" href="#connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 15l6-6M8.5 8.5l1-1a3 3 0 0 1 4.2 0l1.8 1.8a3 3 0 0 1 0 4.2l-1 1M15.5 15.5l-1 1a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2l1-1"/></svg> Connect</a>
       <a class="navlink" href="#fly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l8-2 4-7 2 1-2 6 6 1v2l-6 1 2 6-2 1-4-7-8-2z"/></svg> Fly</a>
       <a class="navlink" href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg> Plan</a>
@@ -232,6 +233,18 @@ footer{max-width:900px; padding-top:40px; margin-top:20px; border-top:1px solid 
         <span class="badge">arm64-v8a</span>
       </div>
     </div>
+
+    <section id="quickstart">
+      <div class="sect-head"><span class="kicker">Quick start</span><h2>Your first simulated flight</h2><p class="sub">No drone, no radio, no permit needed — the simulator is just another link, so every control below works identically on a real vehicle later.</p></div>
+      <ol class="steps">
+        <li><strong>Start it</strong><p>Link tab → tap <strong>Fly in simulator</strong> (or <strong>Simulator: windy</strong> for a breeze). The app jumps straight to the Fly screen.</p></li>
+        <li><strong>Arm</strong><p>Swipe the red <strong>Swipe to arm</strong> bar at the bottom. The live preflight checklist opens — in the simulator every item passes except the permit check, which only warns. Tap <strong>ARM</strong>.</p></li>
+        <li><strong>Take off</strong><p>Hold <strong>Hold: take off 5 m</strong> for about a second. The vehicle climbs to 5&nbsp;m and switches to <code class="inline">GUIDED</code>.</p></li>
+        <li><strong>Fly it</strong><p>Default stick mode (Mode&nbsp;2): <strong>left stick</strong> is throttle (up/down) and yaw (left/right); <strong>right stick</strong> is pitch and roll. Or just tap the <code class="inline">LOIT</code> mode chip and let go — it holds position hands-off.</p></li>
+        <li><strong>Switch modes</strong><p>Tap a chip top-left — <code class="inline">STAB</code> / <code class="inline">ALT</code> / <code class="inline">LOIT</code> / <code class="inline">AUTO</code>. <code class="inline">AUTO</code> flies whatever mission you've uploaded from <a href="#plan">Plan</a>.</p></li>
+        <li><strong>Come down</strong><p>Tap <strong>LAND</strong> (one tap, lands and disarms itself) or <strong>RTL</strong> to return home first. The hold-to-confirm button at the bottom is <em>not</em> for normal landing — in the air it's an emergency motor cutoff, 2.5&nbsp;s hold plus a confirmation dialog, meant only for when something's gone wrong.</p></li>
+      </ol>
+    </section>
 
     <section id="connect">
       <div class="sect-head"><span class="kicker">Link</span><h2>Connect</h2><p class="sub">Every link type — USB radio, Wi-Fi, Bluetooth, or the built-in simulator — ends at the same Rust session, so nothing downstream ever has to know which one you picked.</p></div>
